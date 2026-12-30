@@ -37,6 +37,7 @@ type Pub =
   | { state: "idle" }
   | { state: "sending" }
   | { state: "waiting"; commit: string; since: number }
+  | { state: "slow"; commit: string }
   | { state: "live" }
   | { state: "error"; message: string; problems?: Problem[]; reload?: boolean };
 type Version = { commit: string; date: string; message: string };
@@ -699,7 +700,15 @@ function PublishControls() {
 
 function PubState() {
   const p = useEd().remote.pub;
-  if (p.state === "waiting") return <p className="bp-hint">Saved. Your site usually updates within a minute; you can keep editing.</p>;
+  if (p.state === "waiting")
+    return <p className="bp-hint">Your changes are saved. The site usually updates within a minute, and you can keep editing.</p>;
+  if (p.state === "slow")
+    return (
+      <p className="bp-hint">
+        Your changes are saved and safe. The site is slow to update today, but they'll go live on their own. You don't need to publish
+        again.
+      </p>
+    );
   if (p.state === "live") return <p className="bp-hint bp-good">Your changes are live.</p>;
   if (p.state === "error")
     return (
@@ -949,12 +958,19 @@ export function EditorShell({
     setDraft(next);
   };
 
+  // a newer publish takes over from an older wait
+  const waitFor = useRef("");
   const waitLive = async (commit: string) => {
+    waitFor.current = commit;
     setPub({ state: "waiting", commit, since: Date.now() });
-    for (let i = 0; i < 60; i++) {
-      await new Promise((r) => setTimeout(r, 5000));
+    // every 5 s for 5 minutes, then every 30 s for up to an hour
+    for (let i = 0; i < 180; i++) {
+      await new Promise((r) => setTimeout(r, i < 60 ? 5000 : 30000));
+      if (waitFor.current !== commit) return;
+      if (i === 60) setPub({ state: "slow", commit });
       try {
         const s = await call<{ live: boolean }>(`/status?commit=${commit}`);
+        if (waitFor.current !== commit) return;
         if (s.live) {
           setPub({ state: "live" });
           toast("Your changes are live.");
@@ -964,7 +980,6 @@ export function EditorShell({
         /* keep waiting */
       }
     }
-    setPub({ state: "error", message: "It's saved, but the site is taking longer than usual to update. It will catch up." });
   };
 
   const fail = (e: unknown) => {
