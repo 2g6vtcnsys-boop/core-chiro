@@ -1,0 +1,71 @@
+{
+  "hero": {
+    "src": "assets/portrait.webp",
+    "alt": "Dr Ka Kin Lee"
+  },
+  "room": {
+    "wide": {
+      "src": "assets/room-wide.webp",
+      "alt": "The treatment room at Core Chiro, with its adjusting tables",
+      "w": 1600,
+      "h": 1200
+    },
+    "table": {
+      "src": "assets/room-table.webp",
+      "alt": "The second treatment table, under framed chiropractic quotes",
+      "w": 1200,
+      "h": 1600
+    },
+    "certificates": {
+      "src": "assets/room-certificates.webp",
+      "alt": "Ka Kin's framed qualifications beside a spine model",
+      "w": 1200,
+      "h": 1600
+    },
+    "adjusting": {
+      "src": "assets/adjust-lower-back.webp",
+      "alt": "Dr Ka Kin adjusting a patient on a treatment table",
+      "w": 1600,
+      "h": 1200
+    }
+  },
+  "spine": {
+    "src": "assets/kakin-spine.webp",
+    "alt": "Dr Ka Kin Lee explaining the spine with a model",
+    "w": 1062,
+    "h": 1600
+  },
+  "steps": {
+    "consultation": {
+      "src": "assets/visit-consultation.webp",
+      "alt": "Dr Ka Kin talking with a new patient",
+      "w": 1600,
+      "h": 900
+    },
+    "examination": {
+      "src": "assets/child-exam.webp",
+      "alt": "Dr Ka Kin examining a child's spine",
+      "w": 1086,
+      "h": 1448
+    },
+    "findings": {
+      "src": "assets/visit-findings.webp",
+      "alt": "Dr Ka Kin going through an X-ray of the spine on screen",
+      "w": 1600,
+      "h": 900
+    },
+    "careWide": {
+      "src": "assets/adjust-low-back.webp",
+      "alt": "Dr Ka Kin adjusting a patient's lower back",
+      "w": 1536,
+      "h": 1024
+    },
+    "careTall": {
+      "src": "assets/adjust-mid-back.webp",
+      "alt": "Dr Ka Kin adjusting a patient's mid back",
+      "w": 1200,
+      "h": 1600
+    }
+  },
+  "gallery": []
+}

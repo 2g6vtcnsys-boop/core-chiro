@@ -1,0 +1,32 @@
+{
+  "google": {
+    "rating": "5.0",
+    "count": 7
+  },
+  "reviews": [
+    {
+      "name": "D K",
+      "text": "Very professional, knowledgeable and attentive, always taking the time to understand the problem and explain the treatment. I’m really pleased with the progress and would highly recommend!"
+    },
+    {
+      "name": "Охотник",
+      "text": "I suffered a sports injury to my lower back 27 years ago, and it had troubled me for many years. To be honest, I started treatment without much hope, but after just one or two sessions, I noticed a significant improvement. I continued attending regularly and following all his recommendations, and I now feel very well. I'm truly grateful for his professionalism, attentive care and help. I plan to continue with maintenance appointments and confidently recommend him to friends and family. Thank you so much!"
+    },
+    {
+      "name": "Iulia Pituleac",
+      "text": "Core Chiro has been a game‑changer for me. Dr. Lee is incredibly thorough and patient, always making sure I understand what's going on and why each adjustment matters. The clinic is clean, organised, and has a really positive energy. After just a few sessions, I felt real relief and better movement than I've had in years. If you're looking for a chiropractor who truly knows their craft and cares about your wellbeing, Dr. Lee is the one."
+    },
+    {
+      "name": "Jill Cheng",
+      "text": "I've seen several chiropractors, but Dr. Ricky Lee really stands out. His adjustments are very precise and accurate, and I can immediately feel the relief afterward. The treatment not only helps relieve discomfort but also makes my spine and body feel stronger and more balanced. Highly professional and skilled — I strongly recommend him."
+    },
+    {
+      "name": "John Bannon-Weems",
+      "text": "I've been seeing Core Chiro due to bad pain with my back and legs. I'm now down 2 session a month and It's helped so much"
+    },
+    {
+      "name": "Ricky Ke",
+      "text": "Had a treatment here with Dr. Lee. He was paying attention to details, patience, supportive and professional. The clinic was new, tidy and easy to find. Will go back to carry on my rest of treatments."
+    }
+  ]
+}

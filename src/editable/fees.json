@@ -1,0 +1,32 @@
+{
+  "lead": [
+    {
+      "item": "New patient consultation",
+      "price": "£39",
+      "who": "New patients",
+      "note": "Your first visit: history, physical examination, movement analysis, nerve heat scan and specific orthopaedic testing. No adjustment on this visit."
+    },
+    {
+      "item": "Adjustment",
+      "price": "£60",
+      "who": "Existing patients",
+      "note": "Each visit once your care has started."
+    }
+  ],
+  "rest": [
+    {
+      "item": "Adjustment, under 18",
+      "price": "£30",
+      "note": "Existing patients."
+    },
+    {
+      "item": "X-rays",
+      "price": "£49",
+      "note": "Per body region, only if clinically required."
+    }
+  ],
+  "notes": [
+    "We don't work directly with insurers, but we can issue receipts for your reimbursement.",
+    "Please give 24 hours' notice if you can't make it, to avoid being charged. Emergencies are considered."
+  ]
+}

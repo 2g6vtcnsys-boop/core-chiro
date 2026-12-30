@@ -1,0 +1,518 @@
+/* The Blueprint editor, look B ("Drafting", chosen 29 Dec 2026): Blueprint's
+   own drafting motif. A blueprint-blue gridded bar, mono labels, corner ticks
+   on everything editable, the length limit drawn as a dimension line.
+   Every rule is scoped to .bp-* so nothing leaks into the client's site. */
+
+.bp-editing {
+  --bp-bar-h: 48px;
+  --bp-blue: #1e4e96;
+  --bp-blue-2: #2f6bbf;
+  --bp-ink: #0f2e57;
+  --bp-soft: #5b6f90;
+  --bp-paper: #eef2f7;
+  --bp-line: #c7d8ed;
+  --bp-grid: #dbe5f3;
+  --bp-pale: #cfe0f7;
+  --bp-red: #b42318;
+  --bp-tick: color-mix(in srgb, var(--bp-blue-2) 62%, currentColor);
+}
+.bp-ui,
+:where(.bp-ui) * {
+  box-sizing: border-box;
+}
+.bp-ui {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+.bp-mono {
+  font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+:where(.bp-ui) button {
+  font: inherit;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+:where(.bp-ui) button:disabled {
+  cursor: default;
+}
+
+/* ---- the bar ---- */
+.bp-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2147483000;
+  height: var(--bp-bar-h);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
+  color: #fff;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px) 0 0 / 12px 12px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px) 0 0 / 12px 12px,
+    var(--bp-blue);
+}
+.bp-mark {
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+.bp-bar b {
+  flex: 1;
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+}
+.bp-state {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--bp-pale);
+  white-space: nowrap;
+}
+.bp-state.bp-warn {
+  color: #ffd2cc;
+}
+.bp-pub {
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--bp-pale);
+  border-radius: 4px;
+  background: transparent;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.bp-pub:active {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* the site's own sticky header sits under the bar, not behind it */
+.bp-site .sticky.top-0 {
+  top: var(--bp-bar-h);
+}
+
+/* ---- text he can type in: corner ticks, like crop marks ---- */
+.bp-text {
+  position: relative;
+  outline: none;
+  border-radius: 2px;
+  cursor: text;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.bp-text::before,
+.bp-text::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border: 0 solid var(--bp-tick);
+  pointer-events: none;
+}
+.bp-text::before {
+  left: -4px;
+  top: -3px;
+  border-width: 1.5px 0 0 1.5px;
+}
+.bp-text::after {
+  right: -4px;
+  bottom: -3px;
+  border-width: 0 1.5px 1.5px 0;
+}
+/* the editor's highlight replaces the site's own focus ring here */
+.bp-site .bp-text:focus,
+.bp-site .bp-text:focus-visible {
+  outline: none;
+}
+.bp-text:focus {
+  background: rgba(47, 107, 191, 0.12);
+  box-shadow: 0 0 0 3px rgba(47, 107, 191, 0.12);
+}
+.bp-text:focus::before,
+.bp-text:focus::after {
+  width: 10px;
+  height: 10px;
+  border-color: var(--bp-blue-2);
+}
+.bp-text.bp-bad::before,
+.bp-text.bp-bad::after {
+  border-color: var(--bp-red);
+}
+/* an empty field shows its label, faintly, where the words will go */
+.bp-text:empty {
+  display: inline-block;
+  min-width: 4em;
+}
+.bp-text:empty::after {
+  content: attr(data-label);
+  position: static;
+  width: auto;
+  height: auto;
+  border: 0;
+  opacity: 0.45;
+  font-style: italic;
+}
+
+/* ---- photos he can change ---- */
+.bp-photo {
+  cursor: pointer;
+  outline: 1.5px dashed rgba(255, 255, 255, 0.95);
+  outline-offset: -9px;
+}
+.bp-photo.bp-on {
+  outline: 3px solid var(--bp-blue-2);
+  outline-offset: 2px;
+}
+.bp-photo.bp-bad {
+  outline: 2.5px solid var(--bp-red);
+  outline-offset: -7px;
+}
+
+/* ---- the dimension line under the field being typed in ---- */
+.bp-measure {
+  position: absolute;
+  z-index: 2147482000;
+  pointer-events: none;
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--bp-blue);
+}
+.bp-dimline {
+  display: block;
+  position: relative;
+  height: 1px;
+  background: var(--bp-blue-2);
+}
+.bp-dimline::before,
+.bp-dimline::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  width: 1px;
+  height: 7px;
+  background: inherit;
+}
+.bp-dimline::before {
+  left: 0;
+}
+.bp-dimline::after {
+  right: 0;
+}
+.bp-dimline.bp-over {
+  background: var(--bp-red);
+}
+.bp-measure-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  width: max-content;
+  max-width: 100%;
+  margin-top: 5px;
+  padding: 4px 7px;
+  border: 1px solid var(--bp-line);
+  border-radius: 3px;
+  background: rgba(238, 242, 247, 0.96);
+  letter-spacing: 0.03em;
+}
+.bp-over {
+  color: var(--bp-red) !important;
+}
+.bp-more {
+  pointer-events: auto;
+  height: 30px;
+  padding: 0 9px;
+  border: 1px solid var(--bp-blue);
+  border-radius: 3px;
+  background: #fff;
+  color: var(--bp-blue);
+  font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace !important;
+  font-size: 11px;
+}
+
+/* ---- sheets from below ---- */
+.bp-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483200;
+}
+.bp-shade {
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 37, 69, 0.34);
+}
+.bp-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 86vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: 14px 16px calc(18px + env(safe-area-inset-bottom));
+  border-top: 1.5px solid var(--bp-blue);
+  color: var(--bp-ink);
+  background:
+    linear-gradient(var(--bp-grid) 1px, transparent 1px) 0 0 / 14px 14px,
+    linear-gradient(90deg, var(--bp-grid) 1px, transparent 1px) 0 0 / 14px 14px,
+    var(--bp-paper);
+  animation: bp-up 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes bp-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bp-sheet {
+    animation: none;
+  }
+}
+@media (min-width: 720px) {
+  .bp-sheet {
+    left: auto;
+    right: 20px;
+    bottom: 20px;
+    width: 400px;
+    max-height: calc(100vh - var(--bp-bar-h) - 40px);
+    border: 1.5px solid var(--bp-blue);
+    border-radius: 6px;
+  }
+}
+.bp-sheet h4 {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bp-blue);
+}
+.bp-hint {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--bp-soft);
+}
+.bp-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+.bp-b {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--bp-blue);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--bp-ink);
+  font-size: 14px !important;
+  font-weight: 500 !important;
+}
+.bp-b:active:not(:disabled) {
+  background: var(--bp-pale);
+}
+.bp-b:disabled {
+  opacity: 0.4;
+}
+.bp-primary,
+.bp-wide {
+  grid-column: span 2;
+}
+.bp-b.bp-primary {
+  background: var(--bp-blue);
+  color: #fff;
+}
+.bp-b.bp-danger {
+  border-color: var(--bp-red);
+  color: var(--bp-red);
+}
+.bp-b.bp-small {
+  min-height: 36px;
+  font-size: 13px !important;
+  flex: none;
+}
+.bp-field {
+  display: block;
+  margin-top: 14px;
+}
+.bp-field > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--bp-soft);
+}
+.bp-field em {
+  font-style: normal;
+}
+.bp-field input {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin-top: 5px;
+  padding: 0 10px;
+  border: 1px solid var(--bp-line);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--bp-ink);
+  font: 16px/1.2 Inter, system-ui, sans-serif; /* 16px: iPhone doesn't zoom in */
+}
+.bp-field input:focus {
+  outline: 2px solid var(--bp-blue-2);
+  outline-offset: 1px;
+}
+.bp-field input.bp-bad {
+  border-color: var(--bp-red);
+}
+
+/* tap where the photo must stay in view */
+.bp-focus {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+  padding: 8px;
+  border: 1px solid var(--bp-line);
+  border-radius: 4px;
+  background: #fff;
+  cursor: crosshair;
+}
+.bp-focus.bp-still {
+  cursor: default;
+}
+.bp-focus-img {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+}
+.bp-focus-img img {
+  display: block;
+  max-width: 100%;
+  max-height: 200px;
+}
+.bp-cross {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1.5px var(--bp-blue),
+    0 1px 5px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
+/* review list under Publish */
+.bp-list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+}
+.bp-list li {
+  border-top: 1px solid var(--bp-line);
+}
+.bp-change {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  font-size: 14px;
+}
+.bp-change small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--bp-soft);
+  overflow-wrap: anywhere;
+}
+.bp-change b {
+  font-weight: 500;
+}
+.bp-link {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: var(--bp-red);
+  font-size: 14px !important;
+}
+
+/* messages, under the bar */
+.bp-toast {
+  position: fixed;
+  top: calc(var(--bp-bar-h) + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483100;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  padding: 9px 13px;
+  border-radius: 4px;
+  background: var(--bp-ink);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.35;
+  box-shadow: 0 8px 22px -10px rgba(0, 0, 0, 0.5);
+}
+
+/* where he adds gallery photos */
+.bp-add-wrap {
+  margin-top: 16px;
+}
+.bp-add {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 100%;
+  min-height: 104px;
+  border: 1.5px dashed var(--bp-blue-2);
+  border-radius: 22px;
+  background: rgba(47, 107, 191, 0.05);
+  color: var(--bp-blue);
+  font-size: 15px !important;
+  font-weight: 500 !important;
+}
+.bp-add:disabled {
+  opacity: 0.5;
+}
+.bp-add-plus {
+  font-size: 26px;
+  line-height: 1;
+  font-weight: 300;
+}
+.bp-add small {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--bp-soft);
+}
+
+/* sign-in and publishing */
+.bp-signin {
+  margin-top: 12px;
+}
+.bp-gbtn {
+  margin-top: 10px;
+  min-height: 44px;
+}
+.bp-good {
+  color: #1d6b3a !important;
+}
+.bp-hint p {
+  margin: 0 0 4px;
+}

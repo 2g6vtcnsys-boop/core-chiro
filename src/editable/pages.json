@@ -1,0 +1,77 @@
+{
+  "home": {
+    "storyHeading": "From a career in hospitality to a practice in Richmond",
+    "story": [
+      {
+        "when": "Before chiropractic",
+        "title": "Nearly a decade in hospitality",
+        "text": "After a master's degree, Ka Kin spent almost ten years in hospitality, until he felt drawn to work that meant more."
+      },
+      {
+        "when": "At 32",
+        "title": "Back to full-time study",
+        "text": "Inspired by chiropractors whose care and integrity impressed him, he wrote his application to AECC on his honeymoon, then moved his young family to the UK."
+      },
+      {
+        "when": "Bournemouth",
+        "title": "First-class honours",
+        "text": "He graduated from AECC (now Health Sciences University) with a first-class Master of Chiropractic."
+      },
+      {
+        "when": "Richmond",
+        "title": "“I am living my dream”",
+        "text": "Now he runs Core Chiro: personal, evidence-based care for families, aimed at the cause of the problem rather than only the symptoms."
+      }
+    ],
+    "visitHeading": "What happens when you come in",
+    "visitIntro": "No adjustment on day one. Ka Kin finds the cause first, explains it on your second visit, and only then starts treatment.",
+    "visitCards": [
+      {
+        "title": "Finding the cause",
+        "text": "Initial consultation, chiropractic examination, and X-rays if required."
+      },
+      {
+        "title": "Your Report of Findings",
+        "text": "Ka Kin explains what he found and his plan. Your first adjustment is on this visit."
+      },
+      {
+        "title": "Care that fits you",
+        "text": "Adjustments, with stretching, exercise and posture advice. 8 to 16 sessions on average."
+      }
+    ]
+  },
+  "newPatients": {
+    "heading": "Your first visit, step by step",
+    "intro": "No adjustment on day one. Ka Kin finds the cause first, explains it on your second visit, and only then starts treatment.",
+    "steps": [
+      {
+        "step": "Initial consultation",
+        "when": "Visit 1",
+        "text": "Your first visit begins with a one-on-one consultation with Dr Ka Kin, where you'll discuss your health concerns, symptoms, medical history and the reason for seeking chiropractic care."
+      },
+      {
+        "step": "Chiropractic examination",
+        "when": "Visit 1",
+        "text": "Dr Ka Kin then carries out a thorough chiropractic examination to assess posture, spinal alignment, movement and overall function. It helps identify areas of imbalance or restriction that may be contributing to your symptoms."
+      },
+      {
+        "step": "X-rays, if required",
+        "when": "Visit 1",
+        "text": "In some cases a series of chiropractic X-rays may be recommended, to give a complete clinical picture. £49 per body region."
+      },
+      {
+        "step": "Report of Findings",
+        "when": "Visit 2",
+        "text": "Booked after your first visit, so Dr Ka Kin has time to review your examination results and X-rays. He explains your findings in clear, easy-to-understand terms and outlines a personalised care plan. Your first adjustment is on this visit. You're welcome to bring a family member or support person."
+      },
+      {
+        "step": "Ongoing care",
+        "when": "After that",
+        "text": "All adjustments are performed by Dr Ka Kin. Depending on your care plan, he may add stretching, exercise instruction, postural advice or lifestyle recommendations. Questions are always encouraged. On average, patients need 8 to 16 sessions; it depends on your condition."
+      }
+    ]
+  },
+  "contact": {
+    "intro": "Booking online is the best way to book in. If you'd rather talk first, call or email Dr Ka Kin."
+  }
+}
